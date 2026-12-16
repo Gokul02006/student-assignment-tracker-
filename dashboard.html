@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · StudyTrack{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <div class="eyebrow">YOUR ACADEMIC WORKSPACE</div>
+    <h1>Stay on top of your studies.</h1>
+    <p class="muted">Plan assignments, watch deadlines and celebrate completed work.</p>
+  </div>
+  <a class="primary button-link" href="{{ url_for('add_assignment') }}">＋ Add assignment</a>
+</section>
+
+<section class="stats">
+  <article class="stat"><span>Total assignments</span><strong>{{ total }}</strong><small>All your tasks</small></article>
+  <article class="stat"><span>Pending</span><strong>{{ pending }}</strong><small>Need your attention</small></article>
+  <article class="stat"><span>Completed</span><strong>{{ completed }}</strong><small>Good progress</small></article>
+  <article class="stat"><span>Overdue</span><strong class="{{ 'danger-text' if overdue else '' }}">{{ overdue }}</strong><small>Past due date</small></article>
+</section>
+
+<section class="progress-panel">
+  <div class="progress-heading"><div><h2>Completion progress</h2><p class="muted">Your completed assignments so far</p></div><strong>{{ progress }}%</strong></div>
+  <div class="progress-track"><div class="progress-fill" style="width: {{ progress }}%"></div></div>
+</section>
+
+<section class="tasks-panel">
+  <div class="section-heading"><div><h2>Your assignments</h2><p class="muted">Manage your academic deadlines in one place.</p></div></div>
+  <form class="filters" method="get">
+    <input name="q" value="{{ q }}" placeholder="Search title or subject">
+    <select name="status">
+      <option value="All" {{ 'selected' if status == 'All' else '' }}>All statuses</option>
+      <option value="Pending" {{ 'selected' if status == 'Pending' else '' }}>Pending</option>
+      <option value="Completed" {{ 'selected' if status == 'Completed' else '' }}>Completed</option>
+    </select>
+    <button class="secondary" type="submit">Apply</button>
+    <a class="clear-link" href="{{ url_for('dashboard') }}">Clear</a>
+  </form>
+
+  {% if tasks %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Assignment</th><th>Due date</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+      {% for task in tasks %}
+        <tr>
+          <td><strong>{{ task.title }}</strong><small class="subject">{{ task.subject }}</small>{% if task.description %}<small class="subject">{{ task.description }}</small>{% endif %}</td>
+          <td><span class="{{ 'danger-text' if task.status == 'Pending' and task.due_date < today else '' }}">{{ task.due_date }}</span></td>
+          <td><span class="pill {{ 'done' if task.status == 'Completed' else 'pending' }}">{{ task.status }}</span></td>
+          <td class="actions">
+            <form method="post" action="{{ url_for('toggle_assignment', task_id=task.id) }}"><button class="text-button" type="submit">{{ 'Reopen' if task.status == 'Completed' else 'Complete' }}</button></form>
+            <a class="text-button" href="{{ url_for('edit_assignment', task_id=task.id) }}">Edit</a>
+            <form method="post" action="{{ url_for('delete_assignment', task_id=task.id) }}" onsubmit="return confirmDelete()"><button class="text-button danger-text" type="submit">Delete</button></form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="empty"><div class="empty-icon">🗂️</div><h3>No assignments found</h3><p class="muted">Add your first assignment or change your search filters.</p><a class="primary button-link" href="{{ url_for('add_assignment') }}">Add assignment</a></div>
+  {% endif %}
+</section>
+{% endblock %}
