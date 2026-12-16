@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if task else 'Add' }} Assignment · StudyTrack{% endblock %}
+{% block content %}
+<section class="form-card">
+  <a class="back" href="{{ url_for('dashboard') }}">← Back to dashboard</a>
+  <h1>{{ 'Edit assignment' if task else 'Add a new assignment' }}</h1>
+  <p class="muted">Enter the details and keep your next deadline visible.</p>
+  <form method="post" class="form">
+    <label>Assignment title<input name="title" required maxlength="120" value="{{ task.title if task else '' }}" placeholder="e.g. DBMS record submission"></label>
+    <label>Subject<input name="subject" required maxlength="80" value="{{ task.subject if task else '' }}" placeholder="e.g. Database Management Systems"></label>
+    <label>Due date<input type="date" name="due_date" required value="{{ task.due_date if task else '' }}"></label>
+    <label>Description<textarea name="description" rows="4" placeholder="Optional notes...">{{ task.description if task else '' }}</textarea></label>
+    <button class="primary" type="submit">{{ 'Save changes' if task else 'Add assignment' }}</button>
+  </form>
+</section>
+{% endblock %}
