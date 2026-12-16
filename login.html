@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Login · StudyTrack{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <div class="eyebrow">WELCOME BACK</div>
+  <h1>Log in to StudyTrack</h1>
+  <p class="muted">Keep your academic work organised.</p>
+  <form method="post" class="form">
+    <label>Email address<input type="email" name="email" required placeholder="you@example.com"></label>
+    <label>Password<input type="password" name="password" required placeholder="Enter password"></label>
+    <button class="primary full" type="submit">Login</button>
+  </form>
+  <p class="muted center">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+</section>
+{% endblock %}
