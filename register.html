@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Register · StudyTrack{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <div class="eyebrow">GET STARTED</div>
+  <h1>Create your account</h1>
+  <p class="muted">A separate workspace for your assignments.</p>
+  <form method="post" class="form">
+    <label>Full name<input name="name" required maxlength="80" placeholder="Your name"></label>
+    <label>Email address<input type="email" name="email" required placeholder="you@example.com"></label>
+    <label>Password<input type="password" name="password" minlength="6" required placeholder="At least 6 characters"></label>
+    <button class="primary full" type="submit">Create account</button>
+  </form>
+  <p class="muted center">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+</section>
+{% endblock %}
